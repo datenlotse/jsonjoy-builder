@@ -12,6 +12,7 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: '24.x'
+          package-manager-cache: ${{ !startsWith(runner.name, 'coolify-runner') }}
       - run: npm install
       - name: Check formatting and linting
         run: npm run check
